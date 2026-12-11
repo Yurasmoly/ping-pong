@@ -4,17 +4,18 @@ import threading
 import time
 import random
 
+HOST, PORT = 'localhost', 5050
 WIDTH, HEIGHT = 800, 600
 BALL_SPEED = 5
 PADDLE_SPEED = 10
 COUNTDOWN_START = 3
 
 class GameServer:
-    def __init__(self, host='localhost', port=8085):
+    def __init__(self, host= HOST, port = PORT):
         self.server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.server.bind((host, port))
         self.server.listen(2)
-        print("🎮 Server started")
+        print(f"🎮 Server started on {host}:{port}")
 
         self.clients = {0: None, 1: None}
         self.connected = {0: False, 1: False}
